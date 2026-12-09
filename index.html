@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Guild of Film</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ceremonial, private, a little smug — an awards hall for three friends.
+   IDEA: a festival laurel and an engraved members' ledger.
+   PICTURE: a gold laurel wreath crowning whoever leads, beside the live standings.
+   COLOUR and TYPE: black lacquer, one gold, ivory text, a muted red only for disputes. Cinzel engraving + Manrope.
+   LAYOUT: sticky header with four rooms; standings first, ledger, chronicle, charter. */
+:root{color-scheme:dark;--bg:#0a0907;--bg2:#100e0b;--panel:#15120e;--panel2:#1c1813;--line:rgba(214,178,94,.16);--line2:rgba(214,178,94,.4);--gold:#d6b25e;--hi:#f5dc95;--lo:#8a6a2a;--ink:#f3ead6;--mute:#ab9f87;--dim:#766c59;--red:#e07a62;--g:linear-gradient(135deg,#8a6a2a 0%,#f5dc95 40%,#d6b25e 58%,#8a6a2a 100%)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,rgba(214,178,94,.10),transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.gold{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line2);background:transparent;font-weight:600;font-size:15px;transition:background .2s,border-color .2s}
+.btn:hover{border-color:var(--gold)}
+.btn.pri{background:var(--g);color:#1a1307;border-color:transparent}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.warn{border-color:rgba(224,122,98,.5);color:var(--red)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.disc{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;font:700 14px Cinzel,serif;color:#15100a;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--line2);font-size:13px;color:var(--mute);white-space:nowrap}
+.muted{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(10,9,7,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{max-width:1240px;margin:0 auto;padding:12px max(5vw,16px);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.mark b{font:700 clamp(17px,2.2vw,21px) Cinzel,serif;letter-spacing:.02em}
+.mark small{display:block;font-size:12px;color:var(--dim)}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{color:var(--ink);background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line2)}
+#me{display:flex;align-items:center;gap:10px}
+#me .pts{font:700 16px Cinzel,serif}
+@media(max-width:760px){nav{order:3;width:100%;margin:0;justify-content:space-between}#me{margin-left:auto}}
+@media(max-width:440px){nav a{padding:10px 10px;font-size:14px}}
+</style>
+<header>
+  <div class="hd">
+    <a class="mark" href="#standings">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5dc95"/><stop offset="1" stop-color="#8a6a2a"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="none" stroke="url(#mg)" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="none" stroke="url(#mg)" stroke-width="2"/><g fill="url(#mg)"><circle cx="20" cy="9.5" r="3"/><circle cx="30.5" cy="20" r="3"/><circle cx="20" cy="30.5" r="3"/><circle cx="9.5" cy="20" r="3"/></g></svg>
+      <span><b class="gold">The Guild of Film</b><small>Est. December 9, 2026</small></span>
+    </a>
+    <nav aria-label="Rooms">
+      <a href="#standings">Standings</a>
+      <a href="#ledger">Ledger</a>
+      <a href="#chronicle">Chronicle</a>
+      <a href="#charter">Charter</a>
+    </nav>
+    <div id="me"></div>
+  </div>
+</header>
+<div id="notice" hidden style="background:#2a1d10;border-bottom:1px solid var(--line2);padding:10px max(5vw,16px);font-size:14px;text-align:center"></div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1240px;margin:0 auto}
+.wbox{position:relative;aspect-ratio:1;max-width:440px;width:100%;margin:0 auto;container-type:inline-size}
+.wbox svg{position:absolute;inset:0;width:100%;height:100%}
+.win{position:absolute;inset:25%;display:grid;place-content:center;justify-items:center;text-align:center;gap:1.2cqi}
+.win .lab{font-size:max(11px,3.3cqi);color:var(--mute)}
+.win .nm{font:700 var(--nf,7cqi)/1.05 Cinzel,serif;max-width:48cqi;overflow-wrap:anywhere}
+.win .big{font:700 18cqi/1 Cinzel,serif}
+.win .sub{font-size:max(11px,3.3cqi);color:var(--mute)}
+.board h1{font-size:clamp(32px,4.5vw,48px)}
+.board>p{margin:8px 0 22px;color:var(--mute)}
+.row{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.rk{font:700 22px Cinzel,serif;width:28px;color:var(--dim)}
+.row.first .rk{color:var(--gold)}
+.row .who b{display:block;font-size:17px}
+.row .who span{font-size:13px;color:var(--mute)}
+.bar{height:6px;border-radius:6px;background:var(--panel2);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);border-radius:6px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.row .p{text-align:right;font:700 28px/1 Cinzel,serif;white-space:nowrap}
+.row .p small{display:block;font:500 12px Manrope,sans-serif;color:var(--mute);margin-top:4px}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;max-width:1240px;margin:0 auto}
+.strip>div{background:var(--bg2);padding:20px 22px}
+.strip .k{font-size:13px;color:var(--mute)}
+.strip .v{font:700 clamp(24px,3vw,32px)/1.15 Cinzel,serif;margin-top:4px}
+.strip .s{font-size:14px;color:var(--mute);margin-top:2px}
+.h2h{max-width:1240px;margin:0 auto}
+.h2h h2,.sec-h h2{font-size:clamp(24px,3vw,32px)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
+.tier{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.tier h3{font-size:17px}
+.tier .r{font-size:13px;color:var(--mute);margin-bottom:10px}
+.tl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin-top:8px}
+.tl .bar{margin:0}
+.tl .n{white-space:nowrap;color:var(--mute)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.wbox{max-width:320px}.strip{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="view" id="v-standings">
+  <div class="band"><div class="hero">
+    <div class="wbox"><svg id="wreath" viewBox="0 0 300 300" aria-hidden="true"></svg>
+      <div class="win" id="crown"><div class="lab">Leading the Guild</div><div class="nm">—</div></div>
+    </div>
+    <div class="board">
+      <h1 id="b-title">Standings</h1>
+      <p id="b-sub">First to an official selection at an Oscar-qualifying festival wins. If nobody gets there by December 31, 2028, the most points wins.</p>
+      <div id="board"><p class="muted">Opening the Guild's records…</p></div>
+    </div>
+  </div></div>
+  <div class="band" style="padding-top:0"><div class="strip" id="strip"></div></div>
+  <div class="band" style="padding-top:0"><div class="h2h">
+    <h2>Head to head</h2>
+    <p class="muted" style="margin:6px 0 0">Milestones each member has verified, by difficulty.</p>
+    <div class="tiers" id="tiers"></div>
+  </div></div>
+</section>
+
+<style>
+.sec-h{max-width:1240px;margin:0 auto 18px;display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sec-h p{margin:6px 0 0;color:var(--mute)}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:14px;font-weight:600}
+.filters button[aria-pressed=true]{color:#1a1307;background:var(--g);border-color:transparent}
+.ledger{max-width:1240px;margin:0 auto}
+.tg{margin-top:26px}
+.tg-h{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line2)}
+.tg-h h3{font-size:20px}
+.tg-h span{font-size:14px;color:var(--mute)}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:16px;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:16px 6px;min-height:64px;color:inherit}
+.item:hover{background:var(--panel)}
+.seal{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;flex:none}
+.seal.on{background:var(--g);border-color:transparent;box-shadow:0 0 18px rgba(214,178,94,.35)}
+.seal.dis{border-color:var(--red);border-style:dashed}
+.item .t{font-weight:600;font-size:16px}
+.item .h{font-size:14px;color:var(--mute);margin-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.who-done{display:flex;gap:0}
+.who-done .disc{width:28px;height:28px;font-size:12px;margin-left:-6px;box-shadow:0 0 0 2px var(--bg)}
+.who-done .disc.dis{outline:2px dashed var(--red);outline-offset:1px}
+.pt{font:700 18px Cinzel,serif;white-space:nowrap;min-width:44px;text-align:right}
+.pt.crown{font-size:14px;color:var(--gold)}
+@media(max-width:600px){.item{grid-template-columns:auto minmax(0,1fr) auto;gap:12px}.item .who-done{grid-column:2;grid-row:2}}
+</style>
+<section class="view band" id="v-ledger" hidden>
+  <div class="sec-h">
+    <div><h2>The Ledger</h2><p>All 23 milestones. Open one to see who has it and to claim it with proof.</p></div>
+    <div class="filters" id="filters">
+      <button data-f="all" aria-pressed="true">All</button>
+      <button data-f="open">Still open for me</button>
+      <button data-f="mine">Mine</button>
+      <button data-f="rivals">Rivals have it</button>
+    </div>
+  </div>
+  <div class="ledger" id="ledger"></div>
+</section>
+
+<style>
+.feed{max-width:820px;margin:0 auto}
+.ev{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ev .l1{font-size:16px}
+.ev .l1 b{font-weight:700}
+.ev .when{font-size:13px;color:var(--dim);margin-top:2px}
+.ev img,.ev video{display:block;margin-top:12px;max-width:min(100%,420px);max-height:320px;object-fit:cover;border-radius:12px;border:1px solid var(--line2)}
+.ev q{display:block;margin-top:10px;padding-left:12px;border-left:2px solid var(--line2);color:var(--mute);font-size:15px;quotes:none}
+.ev .tag{margin-left:6px}
+.ev.bad .l1 b:last-of-type{color:var(--red)}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+</style>
+<section class="view band" id="v-chronicle" hidden>
+  <div class="sec-h" style="max-width:820px"><div><h2>The Chronicle</h2><p>Every claim, challenge and ruling, newest first. Proof photos are public to the Guild.</p></div></div>
+  <div class="feed" id="feed"></div>
+</section>
+
+<style>
+.charter{max-width:900px;margin:0 auto;display:grid;gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.card h3{font-size:21px;margin-bottom:10px}
+.card p{margin:0 0 10px}
+.card ul{margin:0;padding-left:20px}
+.card li{margin:6px 0}
+.punish{border-color:var(--line2)}
+.punish h3{color:var(--gold)}
+.punish ol{margin:6px 0 0;padding-left:22px}
+.punish li{margin:10px 0;padding-left:4px}
+.punish li::marker{font:700 16px Cinzel,serif;color:var(--gold)}
+.dates{display:flex;gap:28px;flex-wrap:wrap;margin-top:4px}
+.dates div b{display:block;font:700 22px Cinzel,serif}
+.dates div span{font-size:13px;color:var(--mute)}
+</style>
+<section class="view band" id="v-charter" hidden>
+  <div class="sec-h" style="max-width:900px"><div><h2>The Charter</h2><p>What every member agreed to.</p></div><button class="btn" id="edit-prof" hidden>My account</button></div>
+  <div class="charter">
+    <div class="card">
+      <h3>The race</h3>
+      <div class="dates"><div><b class="gold">Dec 9, 2026</b><span>Starts</span></div><div><b class="gold">Dec 31, 2028</b><span>Ends</span></div></div>
+      <p style="margin-top:14px">The first member to get a short into official selection at an Oscar-qualifying festival wins on the spot. If nobody does it by the end date, the member with the most points wins. A tie on points goes to whoever reached that total first.</p>
+    </div>
+    <div class="card punish">
+      <h3>What the loser owes</h3>
+      <p class="muted">Whoever loses does all four. No exceptions, no negotiating.</p>
+      <ol>
+        <li>Buy the winner dinner.</li>
+        <li>Put "@[the winner's username] is the best filmmaker in the world" in the bio of their main Instagram account for a year.</li>
+        <li>Put "Special thanks to [the winner], who got there first" in the credits of their next film, and post the winner's festival laurels on their own Instagram.</li>
+        <li>Crew the winner's next film as a PA, for free, doing every bad job on set.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Scoring</h3>
+      <ul>
+        <li>Easy milestones are worth 1–2 points, medium 3–4, hard 5–7 and very hard 8–9. All 22 add up to 100.</li>
+        <li>Only achievements from December 9, 2026 onward count.</li>
+        <li>A claim only scores once the AI reviewer approves its photo. A challenged claim scores nothing until it's settled.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>House rules</h3>
+      <ul>
+        <li><b>Festivals</b> must have real in-person screenings. Online "monthly award" festivals don't count.</li>
+        <li><b>Blue check:</b> a paid Meta Verified check doesn't count.</li>
+        <li><b>Wikipedia:</b> neither competitor may write it, and it must stay up for 30 days.</li>
+        <li><b>4 shorts:</b> class assignments don't count.</li>
+        <li><b>Article:</b> school papers and paid placements don't count.</li>
+        <li><b>A working or established director</b> has directed at least one feature released in theaters or on a major streamer.</li>
+        <li><b>100k views</b> means one upload of the full film, not views added up across clips.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>How proof works</h3>
+      <ul>
+        <li>Open a milestone in the Ledger, upload a photo or screenshot and add a note. Claude reviews it and approves, rejects, or asks for better proof.</li>
+        <li>Every approved photo appears in the Chronicle for the whole Guild to see.</li>
+        <li>Think a rival's claim is fake? Challenge it once and say why. Their points freeze until they answer with new proof, and the reviewer decides with both photos and your reason in front of it.</li>
+        <li>The reviewer is an AI and can be fooled by a good fake. The challenge is how the Guild keeps each other honest.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.gate{position:fixed;inset:0;z-index:40;background:radial-gradient(900px 500px at 50% 0%,rgba(214,178,94,.14),transparent 65%),var(--bg);display:grid;place-items:center;padding:24px 16px;overflow-y:auto}
+.gate[hidden]{display:none}
+.gate-in{width:min(440px,100%);text-align:center}
+.gate-in h1{font-size:clamp(32px,7vw,46px);margin:14px 0 6px}
+.gate-in>p{margin:0 0 24px}
+.gtabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line2);border-radius:999px;margin-bottom:8px}
+.gtabs button{min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--mute);font-weight:600}
+.gtabs button[aria-pressed=true]{background:var(--g);color:#1a1307}
+#gf{text-align:left}
+#gf .btn{width:100%;margin-top:20px}
+.linkbtn{background:none;border:0;color:var(--gold);font-weight:600;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+#gmsg{min-height:22px;margin-top:12px;font-size:15px}
+#gmsg.bad{color:var(--red)}
+</style>
+<div class="gate" id="gate" hidden><div class="gate-in">
+  <svg width="64" height="64" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="url(#mg)" stroke-width="1.6"/><circle cx="20" cy="20" r="6" fill="none" stroke="url(#mg)" stroke-width="1.6"/><g fill="url(#mg)"><circle cx="20" cy="9.5" r="3"/><circle cx="30.5" cy="20" r="3"/><circle cx="20" cy="30.5" r="3"/><circle cx="9.5" cy="20" r="3"/></g></svg>
+  <h1 class="gold">The Guild of Film</h1>
+  <p class="muted" id="gsub">Members only. Sign in to see the standings.</p>
+  <div id="gbody"></div>
+  <p id="gmsg" role="status"></p>
+</div></div>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;background:rgba(5,4,3,.78);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;overflow-y:auto}
+.ov[hidden]{display:none}
+.modal{width:min(640px,100%);background:var(--panel);border:1px solid var(--line2);border-radius:22px;padding:clamp(20px,4vw,32px);position:relative;box-shadow:0 30px 80px rgba(0,0,0,.6);max-height:calc(100vh - 32px);overflow-y:auto}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--mute);font-size:22px}
+.x:hover{background:var(--panel2);color:var(--ink)}
+.modal h2{font-size:clamp(22px,3vw,28px);padding-right:40px}
+.modal .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.modal p{margin:10px 0}
+.lbl{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}
+.inp{width:100%;min-height:48px;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--bg2);font-size:16px}
+textarea.inp{min-height:84px;resize:vertical}
+.inp:focus{border-color:var(--gold);outline:none}
+.drop{display:grid;place-items:center;text-align:center;gap:6px;min-height:180px;border:1.5px dashed var(--line2);border-radius:16px;padding:20px;cursor:pointer;position:relative;overflow:hidden;background:var(--bg2)}
+.drop.over{border-color:var(--gold)}
+.drop img{max-width:100%;max-height:300px;border-radius:10px;display:block}
+.scan{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--hi),transparent);box-shadow:0 0 22px var(--gold);animation:scan 1.6s ease-in-out infinite alternate;top:0}
+@keyframes scan{to{top:calc(100% - 3px)}}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.verdict{border-radius:16px;padding:18px;margin-top:16px;border:1px solid var(--line2);background:var(--bg2)}
+.verdict.ok{border-color:var(--gold);box-shadow:0 0 0 1px rgba(214,178,94,.3) inset}
+.verdict.no{border-color:rgba(224,122,98,.55)}
+.verdict b.v{font:700 22px Cinzel,serif;display:block;margin-bottom:6px}
+.mem{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.mem img,.mem video{display:block;margin-top:10px;max-width:100%;max-height:240px;border-radius:10px;border:1px solid var(--line2);object-fit:cover}
+.st{font-size:14px;color:var(--mute)}
+.st.ok{color:var(--gold)}.st.bad{color:var(--red)}
+.mem q{display:block;margin-top:8px;font-size:14px;color:var(--mute);quotes:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;background:var(--panel2);border:1px solid var(--line2);border-radius:14px;padding:12px 18px;max-width:min(520px,calc(100% - 32px));font-size:15px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+</style>
+<div class="ov" id="ov" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title"><button class="x" id="mx" aria-label="Close">×</button><div id="mbody"></div></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+{
+/* Keep ITEMS in step with the list in supabase/functions/review/index.ts. Points live here. */
+const ITEMS=[
+{id:'grandma',t:'Grandma logs your film on Letterboxd',p:1,tier:0,rule:"Your grandmother's own Letterboxd account logs or reviews a film you directed.",proof:"A screenshot of her Letterboxd diary or review showing your film."},
+{id:'oath',t:'Record your oath for the Guild',p:1,tier:0,video:true,rule:"A video you recorded for The Guild of Film, saying on camera that you'll do every punishment in the charter if you lose.",proof:"The video itself, or a screenshot of it if the file is too big."},
+{id:'oscar-photo',t:'Photo with an Oscar winner',p:2,tier:0,rule:"A photo of you with someone who has won an Academy Award, in any category. Name them in your note.",proof:"The photo of the two of you."},
+{id:'imdb',t:'IMDb page with a director credit',p:2,tier:0,rule:"Your own IMDb page lists you as director of at least one title.",proof:"A screenshot of your IMDb page showing the director credit."},
+{id:'four-shorts',t:'Make 4 finished shorts',p:3,tier:1,rule:"Four finished short films you directed, with final picture and sound. Class assignments don't count. List the titles in your note.",proof:"A screenshot showing all four finished films, like an uploads page or export folder."},
+{id:'award',t:'Win an award at any festival',p:3,tier:1,rule:"An award from a real festival with in-person screenings. Online 'monthly award' festivals don't count.",proof:"The award email, certificate, trophy or the festival's winners list."},
+{id:'qa',t:'On-stage Q&A after a screening',p:3,tier:1,rule:"You on stage, or at the front of the room with a mic, answering questions after a screening of your film.",proof:"A photo of you at the Q&A."},
+{id:'dir-follow',t:'A working director follows you on Instagram',p:3,tier:1,rule:"A director with at least one feature released in theaters or on a major streamer follows your account. Name them in your note.",proof:"A screenshot of their profile showing they follow you."},
+{id:'youth-fest',t:'Get into NFFTY or the All American High School Film Festival',p:4,tier:1,rule:"Official selection at NFFTY or the All American High School Film Festival.",proof:"The acceptance email or the festival's lineup page with your film."},
+{id:'article',t:'Article written about you',p:4,tier:1,rule:"A published article mainly about you or your film. School papers and paid placements don't count.",proof:"A screenshot of the article showing the outlet and your name."},
+{id:'feature-script',t:'Finish a feature script',p:3,tier:1,rule:"A finished, feature-length screenplay you wrote, at least 80 pages. Name it in your note.",proof:"A screenshot of the title page and the last page showing the page count."},
+{id:'script-notes',t:'Notes from a working, credited filmmaker',p:4,tier:1,rule:"A filmmaker with professional credits read a script of yours and sent you notes on it. Name them in your note.",proof:"A screenshot of the notes or the message they came in."},
+{id:'dir-feedback',t:'An established director sends feedback on your film',p:5,tier:2,rule:"A director with a feature released in theaters or on a major streamer watched your film and sent you feedback on it.",proof:"A screenshot of their message with the feedback."},
+{id:'best-director',t:'Best Director at any festival',p:5,tier:2,rule:"A Best Director award from a real festival with in-person screenings.",proof:"The award email, certificate, trophy or winners list."},
+{id:'wikipedia',t:'Wikipedia page',p:5,tier:2,rule:"A Wikipedia article about you, written by neither competitor, that has stayed up for at least 30 days.",proof:"A screenshot of the article, ideally with its page history."},
+{id:'top-prize',t:'Top prize at any festival',p:6,tier:2,rule:"Best Film, Best of Fest or the Grand Jury prize at a real festival with in-person screenings.",proof:"The award email, certificate, trophy or winners list."},
+{id:'ig-20k',t:'20k Instagram followers',p:6,tier:2,rule:"Your Instagram account has at least 20,000 followers.",proof:"A screenshot of your profile showing the follower count."},
+{id:'views-100k',t:'100k views on a single film',p:7,tier:2,rule:"One upload of the full film has at least 100,000 views. Views across clips don't add up.",proof:"A screenshot of the upload showing its view count."},
+{id:'spotlight',t:'Opening night, closing night or spotlight program',p:7,tier:2,rule:"Your film is programmed in a festival's opening night, closing night or spotlight program.",proof:"The festival's schedule or the programming email."},
+{id:'lb-1k',t:'1,000 Letterboxd logs for one film',p:8,tier:3,rule:"One film you directed has been watched by at least 1,000 people on Letterboxd.",proof:"A screenshot of the film's Letterboxd page showing the watch count."},
+{id:'blue-check',t:'Blue check on Instagram',p:9,tier:3,rule:"Verified for notability. A paid Meta Verified subscription doesn't count.",proof:"A screenshot of your profile with the check, plus anything showing it isn't a paid subscription."},
+{id:'famous-share',t:'A famous director or actor publicly shares your film',p:9,tier:3,rule:"A director or actor famous enough to have a Wikipedia page publicly posts or shares your film. Name them in your note.",proof:"A screenshot of their post."},
+{id:'oscar-fest',t:'Official selection at an Oscar-qualifying festival',p:0,tier:4,win:true,rule:"Official selection of your short at a festival that qualifies short films for the Academy Awards.",proof:"The acceptance email or the festival's official lineup with your film."}];
+const TIERS=[{n:'Easy',r:'1–2 points'},{n:'Medium',r:'3–4 points'},{n:'Hard',r:'5–7 points'},{n:'Very hard',r:'8–9 points'},{n:'Instant win',r:'Ends the race'}];
+const MAX=ITEMS.reduce((a,b)=>a+b.p,0);
+const END=new Date(2028,11,31,23,59,59).getTime();
+const TONES=['#e9c46a','#d5dbe2','#cf8f5e','#b9d39a','#c9a7e0'];
+const BY=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const S={sb:null,uid:null,email:'',members:{},claims:{},chals:[],loaded:false,err:null,filter:'all',gate:'in'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ms=v=>v?Date.parse(v):0;
+const fmt=v=>new Date(typeof v==='number'?v:ms(v)).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+function pub(path){if(!path||!S.sb)return'';const u=S.sb.storage.from('proofs').getPublicUrl(path).data.publicUrl;return /^https:\/\//.test(u)?u:''}
+const media=(c,t)=>{const v=pub(c.video_path),i=pub(c.photo_path);if(v)return`<video controls playsinline preload="metadata" src="${esc(v)}" poster="${esc(i)}"></video>`;return i?`<img src="${esc(i)}" alt="Proof for ${esc(t)}" loading="lazy">`:''};
+function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,4200)}
+
+/* ---------- wreath ---------- */
+(()=>{const cx=150,cy=150,R=116,rad=d=>d*Math.PI/180;let leaves='';
+for(let i=0;i<14;i++){const a=100+i*11.2,k=1-i*.035;
+ for(const sd of[-1,1]){const r=R+sd*9,x=cx+r*Math.cos(rad(a)),y=cy+r*Math.sin(rad(a)),rot=a+90+sd*-32;
+  leaves+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(15*k).toFixed(1)}" ry="${(5.6*k).toFixed(1)}" transform="rotate(${rot.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}}
+const p=a=>`${(cx+R*Math.cos(rad(a))).toFixed(1)} ${(cy+R*Math.sin(rad(a))).toFixed(1)}`;
+$('wreath').innerHTML=`<defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5dc95"/><stop offset=".55" stop-color="#d6b25e"/><stop offset="1" stop-color="#7d5f24"/></linearGradient><radialGradient id="wglow"><stop offset="0" stop-color="#d6b25e" stop-opacity=".18"/><stop offset="1" stop-color="#d6b25e" stop-opacity="0"/></radialGradient></defs>
+<circle cx="150" cy="150" r="140" fill="url(#wglow)"/><circle cx="150" cy="150" r="92" fill="none" stroke="rgba(214,178,94,.25)" stroke-width="1"/>
+<g id="half" fill="url(#wg)"><path d="M${p(98)} A${R} ${R} 0 0 1 ${p(252)}" fill="none" stroke="url(#wg)" stroke-width="2"/>${leaves}</g>
+<use href="#half" transform="translate(300 0) scale(-1 1)"/>
+<g fill="url(#wg)"><path d="M150 262 l-16 22 l10 -2 l4 9z"/><path d="M150 262 l16 22 l-10 -2 l-4 9z"/><circle cx="150" cy="262" r="5"/></g>`})();
+
+/* ---------- derived state ---------- */
+function claim(u,i){return S.claims[u]?.[i]||null}
+function openChals(u,i){const c=claim(u,i);if(!c||c.settled_at)return[];return S.chals.filter(x=>x.claim_id===c.id)}
+function state(u,i){const c=claim(u,i);if(!c)return null;if(c.status==='struck')return'struck';return openChals(u,i).length?'disputed':'verified'}
+function myChal(c){return c&&S.chals.find(x=>x.claim_id===c.id&&x.challenger_id===S.uid)}
+function tone(u){const ids=Object.keys(S.members).sort((a,b)=>ms(S.members[a].joined_at)-ms(S.members[b].joined_at));return TONES[Math.max(0,ids.indexOf(u))%TONES.length]}
+function nm(u){return(S.members[u]?.name||'Member').slice(0,28)}
+function disc(u,cls=''){return`<span class="disc ${cls}" style="background:${tone(u)}" title="${esc(nm(u))}">${esc(nm(u).trim().charAt(0).toUpperCase()||'?')}</span>`}
+function standings(){return Object.keys(S.members).map(id=>{let pts=0,done=0,dis=0,last=0,win=null;for(const it of ITEMS){const st=state(id,it.id),c=claim(id,it.id);if(st==='verified'){done++;pts+=it.p;last=Math.max(last,ms(c.created_at));if(it.win)win=ms(c.created_at)||1}if(st==='disputed')dis++}return{id,pts,done,dis,last,win}}).sort((a,b)=>(a.win&&b.win)?a.win-b.win:a.win?-1:b.win?1:(b.pts-a.pts)||(a.last-b.last)||(ms(S.members[a.id].joined_at)-ms(S.members[b.id].joined_at)))}
+
+/* ---------- render ---------- */
+function render(){renderMe();renderStandings();renderLedger();renderFeed();
+ const n=$('notice');const msg=S.err?"The Guild's records can't be reached right now. Check your connection and reload.":'';
+ n.textContent=msg;n.hidden=!msg;$('edit-prof').hidden=!S.uid}
+
+function renderMe(){const el=$('me');
+ if(S.uid&&S.members[S.uid]){const r=standings().find(x=>x.id===S.uid);el.innerHTML=`<button class="btn" id="mebtn" style="display:flex;align-items:center;gap:10px;padding:5px 14px 5px 5px" aria-label="My account">${disc(S.uid)}<span><span class="pts gold">${r?r.pts:0}</span> <span class="muted" style="font-size:13px">pts</span></span></button>`}
+ else if(S.uid&&S.loaded)el.innerHTML=`<button class="btn pri" id="joinbtn">Join the Guild</button>`;
+ else el.innerHTML=''}
+
+function renderStandings(){const st=standings(),ended=Date.now()>END,lead=st[0];
+ const crown=$('crown');
+ if(!lead){crown.innerHTML=`<div class="lab">Leading the Guild</div><div class="nm gold" style="--nf:8cqi">Unclaimed</div><div class="sub">Nobody has joined yet</div>`}
+ else{const champ=lead.win||(ended&&lead.pts>0);const tied=st[1]&&st[1].pts===lead.pts&&!lead.win;const L=nm(lead.id).length;
+  crown.innerHTML=`<div class="lab">${champ?'Champion of the Guild':tied?'Tied for the lead':'Leading the Guild'}</div><div class="nm" style="--nf:${Math.min(8,76/Math.max(4,L)).toFixed(2)}cqi">${esc(nm(lead.id))}</div><div class="big gold">${lead.pts}</div><div class="sub">${lead.win?'Oscar-qualifying selection':`of ${MAX} points`}</div>`}
+ $('b-title').textContent=lead?.win?'We have a champion':ended?'Final standings':'Standings';
+ $('board').innerHTML=st.length?st.map((r,i)=>{const gap=i===0?(st[1]?`leads by ${r.pts-st[1].pts}`:''):`${lead.pts-r.pts} behind`;
+  return`<div class="row${i===0?' first':''}"><span class="rk">${i+1}</span>${disc(r.id)}<div class="who"><b>${esc(nm(r.id))}${r.id===S.uid?' <span class="chip" style="margin-left:6px">You</span>':''}</b><span>${esc(S.members[r.id].craft||'Filmmaker')} · ${r.done} of ${ITEMS.length} verified${r.dis?` · ${r.dis} challenged`:''}</span><div class="bar"><i style="width:${(r.pts/MAX*100).toFixed(1)}%"></i></div></div><div class="p gold">${r.pts}<small>${esc(gap)}</small></div></div>`}).join('')
+  :`<p class="muted">${S.loaded?'No one has signed the charter yet.':'Opening the Guild’s records…'}</p>`;
+ const days=Math.max(0,Math.ceil((END-Date.now())/864e5)),fin=st.find(r=>r.win),dis=st.reduce((a,r)=>a+r.dis,0);
+ $('strip').innerHTML=`<div><div class="k">Time left</div><div class="v gold">${ended?'Over':days.toLocaleString()+' days'}</div><div class="s">Ends December 31, 2028</div></div>
+ <div><div class="k">Final goal</div><div class="v">${fin?esc(nm(fin.id)):'Unclaimed'}</div><div class="s">Oscar-qualifying selection</div></div>
+ <div><div class="k">Open challenges</div><div class="v">${dis}</div><div class="s">${dis?'Points frozen until settled':'Every claim stands'}</div></div>`;
+ $('tiers').innerHTML=TIERS.map((t,ti)=>{const its=ITEMS.filter(i=>i.tier===ti);
+  return`<div class="tier"><h3>${t.n}</h3><div class="r">${its.length} milestone${its.length>1?'s':''} · ${t.r}</div>${st.length?st.map(r=>{const d=its.filter(i=>state(r.id,i.id)==='verified').length;return`<div class="tl">${disc(r.id)}<div class="bar"><i style="width:${(d/its.length*100).toFixed(0)}%"></i></div><span class="n">${d}/${its.length}</span></div>`}).join(''):'<div class="muted" style="font-size:14px">No members yet</div>'}</div>`}).join('')}
+
+function renderLedger(){const f=S.filter,me=S.uid,ids=Object.keys(S.members);
+ const keep=it=>{const mine=me&&state(me,it.id);const riv=ids.some(u=>u!==me&&state(u,it.id));
+  return f==='all'||(f==='open'&&!mine)||(f==='mine'&&mine)||(f==='rivals'&&riv)};
+ let html='';
+ TIERS.forEach((t,ti)=>{const its=ITEMS.filter(i=>i.tier===ti&&keep(i));if(!its.length)return;
+  html+=`<div class="tg"><div class="tg-h"><h3>${t.n}</h3><span>${t.r}</span></div>`+its.map(it=>{const m=me&&state(me,it.id);
+   const done=ids.filter(u=>state(u,it.id)==='verified'||state(u,it.id)==='disputed');
+   return`<button class="item" data-item="${it.id}"><span class="seal ${m==='verified'?'on':m==='disputed'?'dis':''}">${m==='verified'?'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#1a1307" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</span>
+   <span><div class="t">${esc(it.t)}</div><div class="h">${esc(it.rule)}</div></span>
+   <span class="who-done">${done.map(u=>disc(u,state(u,it.id)==='disputed'?'dis':'')).join('')}</span>
+   <span class="pt ${it.win?'crown':'gold'}">${it.win?'Win':'+'+it.p}</span></button>`}).join('')+'</div>'});
+ $('ledger').innerHTML=html||`<p class="empty">Nothing here yet.</p>`}
+
+function renderFeed(){const ev=[];
+ for(const u in S.claims)for(const i in S.claims[u]){const c=S.claims[u][i];if(!BY[i])continue;
+  ev.push({at:ms(c.created_at),html:`${disc(u)}<div><div class="l1"><b>${esc(nm(u))}</b> claimed <b>${esc(BY[i].t)}</b> <span class="chip tag">${BY[i].win?'Win':'+'+BY[i].p}</span></div><div class="when">${fmt(c.created_at)}</div>${media(c,BY[i].t)}${c.note?`<q>${esc(c.note)}</q>`:''}${c.ai?.reason?`<q>Reviewer: ${esc(c.ai.reason)}</q>`:''}</div>`});
+  if(c.settled_at&&c.appeal)ev.push({at:ms(c.settled_at),bad:c.status==='struck',html:`${disc(u)}<div><div class="l1">The reviewer <b>${c.status==='struck'?'struck':'upheld'}</b> ${esc(nm(u))}'s claim to <b>${esc(BY[i].t)}</b></div><div class="when">${fmt(c.settled_at)}</div>${c.appeal.reason?`<q>${esc(c.appeal.reason)}</q>`:''}</div>`})}
+ const cById={};for(const u in S.claims)for(const i in S.claims[u])cById[S.claims[u][i].id]=S.claims[u][i];
+ for(const ch of S.chals){const c=cById[ch.claim_id];if(!c||!BY[c.item_id])continue;
+  ev.push({at:ms(ch.created_at),bad:true,html:`${disc(ch.challenger_id)}<div><div class="l1"><b>${esc(nm(ch.challenger_id))}</b> challenged ${esc(nm(c.member_id))}'s claim to <b>${esc(BY[c.item_id].t)}</b></div><div class="when">${fmt(ch.created_at)}</div>${ch.reason?`<q>${esc(ch.reason)}</q>`:''}</div>`})}
+ for(const u in S.members)ev.push({at:ms(S.members[u].joined_at),html:`${disc(u)}<div><div class="l1"><b>${esc(nm(u))}</b> signed the charter</div><div class="when">${fmt(S.members[u].joined_at)}</div></div>`});
+ ev.sort((a,b)=>b.at-a.at);
+ $('feed').innerHTML=ev.length?ev.map(e=>`<div class="ev${e.bad?' bad':''}">${e.html}</div>`).join(''):`<p class="empty">The Chronicle is empty. The first claim will be written here.</p>`}
+
+/* ---------- routing ---------- */
+const VIEWS=['standings','ledger','chronicle','charter'];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'standings';
+ for(const x of VIEWS)$('v-'+x).hidden=x!==v;
+ document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+/* ---------- sign-in gate ---------- */
+function showGate(on){$('gate').hidden=!on;document.body.style.overflow=on?'hidden':''}
+function gateMsg(m,bad){const g=$('gmsg');g.textContent=m||'';g.className=bad?'bad':''}
+function renderGate(){const up=S.gate==='up',rec=S.gate==='recover',forgot=S.gate==='forgot';
+ $('gsub').textContent=rec?'Choose a new password.':forgot?'We’ll email you a link to reset it.':up?'Create your account and sign the charter.':'Members only. Sign in to see the standings.';
+ $('gbody').innerHTML=(rec||forgot?'':`<div class="gtabs"><button type="button" data-g="in" aria-pressed="${!up}">Sign in</button><button type="button" data-g="up" aria-pressed="${up}">Create account</button></div>`)+
+ `<form id="gf" novalidate>
+ ${rec?'':`<label class="lbl" for="ge">Email</label><input class="inp" id="ge" type="email" autocomplete="email" required>`}
+ ${forgot?'':`<label class="lbl" for="gp">${rec?'New password':'Password'}</label><input class="inp" id="gp" type="password" minlength="8" autocomplete="${up||rec?'new-password':'current-password'}" required>`}
+ ${up?`<label class="lbl" for="gn">Your name in the Guild</label><input class="inp" id="gn" maxlength="24" required placeholder="Mason"><label class="lbl" for="gc">Your craft</label><input class="inp" id="gc" maxlength="32" value="Director">`:''}
+ <button class="btn pri" type="submit">${rec?'Save new password':forgot?'Send reset link':up?'Create account':'Sign in'}</button></form>
+ ${up||rec?'':`<button type="button" class="linkbtn" data-g="${forgot?'in':'forgot'}">${forgot?'Back to sign in':'Forgot your password?'}</button>`}`;
+ setTimeout(()=>$('gbody').querySelector('input')?.focus(),30)}
+
+async function submitGate(e){e.preventDefault();const sb=S.sb;const email=$('ge')?.value.trim(),pw=$('gp')?.value||'';
+ const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;gateMsg('');
+ try{
+  if(S.gate==='recover'){if(pw.length<8)throw{message:'Use at least 8 characters.'};const{error}=await sb.auth.updateUser({password:pw});if(error)throw error;S.gate='in';toast('Password changed.');const{data}=await sb.auth.getSession();S.uid=null;onSession(data.session);return}
+  if(!/^\S+@\S+\.\S+$/.test(email||''))throw{message:'Enter a valid email.'};
+  if(S.gate==='forgot'){const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;gateMsg('Check your email for the reset link.');return}
+  if(pw.length<8)throw{message:'Passwords need at least 8 characters.'};
+  if(S.gate==='up'){const name=$('gn').value.trim(),craft=$('gc').value.trim()||'Director';if(!name)throw{message:'Pick your name in the Guild.'};
+   const{data,error}=await sb.auth.signUp({email,password:pw,options:{data:{name,craft},emailRedirectTo:location.origin+location.pathname}});if(error)throw error;
+   if(!data.session){S.gate='in';renderGate();gateMsg('Almost there. Check your email to confirm your account, then sign in.');return}}
+  else{const{error}=await sb.auth.signInWithPassword({email,password:pw});if(error)throw error}
+ }catch(err){gateMsg(err?.message==='Invalid login credentials'?'That email and password don’t match.':(err?.message||'Something went wrong. Try again.'),true)}
+ finally{if(btn.isConnected)btn.disabled=false}}
+
+/* ---------- modal ---------- */
+let M=null;
+function openModal(html,ctx){M=ctx||{};$('mbody').innerHTML=html;$('ov').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('mbody').querySelector('input,textarea,button')?.focus(),30)}
+function closeModal(){$('ov').hidden=true;document.body.style.overflow='';if(M?.url)URL.revokeObjectURL(M.url);M=null}
+$('mx').onclick=()=>{if(!M?.busy)closeModal()};
+$('ov').addEventListener('click',e=>{if(e.target.id==='ov'&&!M?.busy)closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').hidden&&!M?.busy)closeModal()});
+
+function joinModal(){const m=S.members[S.uid]||{};const joined=!!m.name;
+ openModal(`<h2 id="m-title" class="gold">${joined?'Your account':'Join the Guild'}</h2>
+ <p class="muted">${joined?esc(S.email):'Sign the charter to start racing.'}</p>
+ <form id="jf"><label class="lbl" for="jn">Your name in the Guild</label><input class="inp" id="jn" maxlength="24" required value="${esc(m.name||'')}" placeholder="Mason">
+ <label class="lbl" for="jc">Your craft</label><input class="inp" id="jc" maxlength="32" value="${esc(m.craft||'Director')}">
+ <div class="acts"><button class="btn pri" type="submit">${joined?'Save':'Sign the charter'}</button>${joined?'':'<button class="btn" type="button" id="jx">Not now</button>'}</div></form>
+ <div class="acts" style="margin-top:28px;padding-top:18px;border-top:1px solid var(--line)"><button class="btn" type="button" id="signout">Sign out</button></div>`,{kind:'join'})}
+
+async function saveJoin(e){e.preventDefault();const name=$('jn').value.trim(),craft=$('jc').value.trim()||'Director';if(!name)return;
+ const joined=!!S.members[S.uid];
+ const q=joined?S.sb.from('members').update({name,craft}).eq('id',S.uid):S.sb.from('members').insert({id:S.uid,name,craft});
+ const{error}=await q;if(error){toast('Couldn’t save. Try again.');return}
+ closeModal();toast(joined?'Profile saved.':'Welcome to the Guild, '+name+'.');reload()}
+
+function itemModal(id){const it=BY[id],ids=Object.keys(S.members),me=S.uid,joined=!!S.members[me];
+ const mine=joined&&claim(me,id),m=joined&&state(me,id);
+ const rows=ids.map(u=>{const c=claim(u,id),st=state(u,id),ch=openChals(u,id);
+  const label=!c?'Not yet':st==='verified'?`Verified ${fmt(c.created_at)}${c.settled_at?' · upheld':''}`:st==='disputed'?'Challenged, points frozen':'Struck by the reviewer';
+  let act='';const mc=myChal(c);
+  if(u!==me&&joined&&c&&mc&&!c.settled_at)act=`<button class="btn" data-act="unchal" data-c="${c.id}">Withdraw my challenge</button>`;
+  else if(u!==me&&joined&&st==='verified'&&!c.settled_at)act=`<button class="btn warn" data-act="chal" data-u="${esc(u)}">Challenge this claim</button>`;
+  return`<div class="mem">${disc(u)}<div><b>${esc(nm(u))}</b>${u===me?' <span class="chip">You</span>':''}<div class="st ${st==='verified'?'ok':st?'bad':''}">${label}</div>
+  ${c?media(c,it.t):''}
+  ${c?.note?`<q>“${esc(c.note)}”</q>`:''}${c?.ai?.reason?`<q>Reviewer: ${esc(c.ai.reason)}</q>`:''}
+  ${ch.map(x=>`<q style="color:var(--red)">${esc(nm(x.challenger_id))} challenged: ${esc(x.reason)}</q>`).join('')}
+  ${c?.appeal?.reason?`<q>Ruling: ${esc(c.appeal.reason)}</q>`:''}
+  ${act?`<div class="acts" style="margin-top:10px">${act}</div>`:''}</div></div>`}).join('');
+ let main='';
+ if(!joined)main=`<button class="btn pri" data-act="join">Join to claim this</button>`;
+ else if(!mine)main=Date.now()>END?'<span class="muted">The race is over.</span>':`<button class="btn pri" data-act="claim">Claim with proof</button>`;
+ else if(m==='verified')main=`<button class="btn" data-act="withdraw">Withdraw my claim</button>`;
+ else if(m==='disputed')main=`<button class="btn pri" data-act="appeal">Answer the challenge with new proof</button><button class="btn" data-act="withdraw">Withdraw my claim</button>`;
+ else if(m==='struck')main=`<button class="btn" data-act="withdraw">Remove it and try again later</button>`;
+ openModal(`<div class="meta"><span class="chip">${TIERS[it.tier].n}</span><span class="chip" style="color:var(--gold)">${it.win?'Instant win':it.p+' point'+(it.p>1?'s':'')}</span></div>
+ <h2 id="m-title">${esc(it.t)}</h2><p>${esc(it.rule)}</p><p class="muted"><b style="color:var(--ink)">Proof:</b> ${esc(it.proof)}</p>
+ ${main?`<div class="acts">${main}</div>`:''}<div style="margin-top:22px">${rows||'<p class="muted">No members yet.</p>'}</div>`,{kind:'item',id})}
+
+function claimModal(id,appeal){const it=BY[id];const ch=appeal?openChals(S.uid,id):[];
+ openModal(`<div class="meta"><span class="chip" style="color:var(--gold)">${appeal?'Answer a challenge':it.win?'Instant win':'+'+it.p+' points'}</span></div>
+ <h2 id="m-title">${esc(it.t)}</h2>
+ ${appeal?ch.map(x=>`<p style="color:var(--red)">${esc(nm(x.challenger_id))}: “${esc(x.reason)}”</p>`).join('')+'<p class="muted">Upload new proof that answers this. The reviewer will see your original photo, the challenge and your new photo, then rule.</p>':`<p class="muted"><b style="color:var(--ink)">Proof:</b> ${esc(it.proof)}</p>`}
+ <label class="drop" id="drop" for="file"><input type="file" id="file" accept="${it.video?'video/*,image/*':'image/*'}" hidden><span id="dropin"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#d6b25e" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg><br><b>${it.video?'Add your video':'Add a photo or screenshot'}</b><br><span class="muted" style="font-size:14px">Tap to choose, or drop it here</span></span></label>
+ <label class="lbl" for="note">Note for the reviewer</label><textarea class="inp" id="note" maxlength="400" placeholder="${appeal?'Explain how this answers the challenge':'Name the festival, person, title or link'}"></textarea>
+ <div id="vd"></div>
+ <div class="acts" id="cacts"><button class="btn pri" id="go" disabled>${appeal?'Submit to the reviewer':'Submit for review'}</button><button class="btn" data-act="back">Back</button></div>`,{kind:'claim',id,appeal})}
+
+function setFile(f){const isV=!!f&&/^video\//.test(f.type)&&!!BY[M.id]?.video;
+ if(!f||!isV&&!/^image\//.test(f.type)&&!/\.(heic|heif)$/i.test(f.name)){toast(BY[M.id]?.video?'That isn’t a video or image.':'That isn’t an image.');return}
+ if(M.url)URL.revokeObjectURL(M.url);M.file=f;M.isV=isV;M.url=URL.createObjectURL(f);
+ $('dropin').innerHTML=isV?`<video src="${M.url}" muted playsinline controls style="max-width:100%;max-height:300px;border-radius:10px"></video>`:`<img src="${M.url}" alt="Your proof">`;
+ $('go').disabled=false;$('vd').innerHTML=''}
+
+/* ---------- images ---------- */
+function videoFrame(url){return new Promise((res,rej)=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=url;
+ const fail=()=>rej(new Error('img'));const to=setTimeout(fail,15000);v.onerror=fail;
+ v.onloadeddata=()=>{v.currentTime=Math.min(1.5,(v.duration||3)/3)};
+ v.onseeked=()=>{clearTimeout(to);const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;if(!c.width)return fail();c.getContext('2d').drawImage(v,0,0);res(c)}})}
+async function loadImg(f){if(M?.isV)return videoFrame(M.url);try{return await createImageBitmap(f)}catch{return await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error('img'));i.src=M.url})}}
+function canvasOf(img,max){const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return c}
+const toBlob=(c,q)=>new Promise((r,j)=>c.toBlob(b=>b?r(b):j(new Error('img')),'image/jpeg',q));
+const rid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+
+async function submit(){if(!M?.file||M.busy)return;const it=BY[M.id],note=$('note').value.trim(),appeal=M.appeal,sb=S.sb;
+ M.busy=true;$('go').disabled=true;$('vd').innerHTML='';
+ const drop=$('drop');drop.insertAdjacentHTML('beforeend','<div class="scan"></div>');$('go').textContent='Uploading…';
+ try{
+  const img=await loadImg(M.file);const photo=await toBlob(canvasOf(img,1400),.84);
+  const photo_path=`${S.uid}/${rid()}.jpg`;
+  let up=await sb.storage.from('proofs').upload(photo_path,photo,{contentType:'image/jpeg'});if(up.error)throw{stage:'upload'};
+  let video_path=null;
+  if(M.isV&&M.file.size<=50*1048576){const ext=(M.file.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'mp4';video_path=`${S.uid}/${rid()}.${ext}`;
+   up=await sb.storage.from('proofs').upload(video_path,M.file,{contentType:M.file.type||'video/mp4'});if(up.error)video_path=null}
+  if($('go'))$('go').textContent='The reviewer is studying it…';
+  const{data,error}=await sb.functions.invoke('review',{body:{item_id:M.id,note,photo_path,video_path,mode:appeal?'appeal':'claim'}});
+  if(error){let msg='';try{msg=(await error.context.json()).error}catch{}throw{stage:'review',msg}}
+  if(!M)return;
+  showVerdict(data,it,appeal);reload()}
+ catch(e){$('vd').innerHTML=`<div class="verdict no"><b class="v">Couldn't finish</b>${esc(e?.msg||(e?.stage==='upload'?'The upload failed. Check your connection and try again.':e?.message==='img'?'That file couldn’t be opened. Try a JPEG or PNG screenshot.':'Something went wrong. Try again.'))}</div>`;
+  if($('go')){$('go').disabled=false;$('go').textContent='Try again'}}
+ finally{drop.querySelector('.scan')?.remove();if(M)M.busy=false}}
+
+function showVerdict(v,it,appeal){const ok=v.verdict==='approve',un=v.verdict==='unsure';
+ const head=appeal?(ok?'Claim upheld':un?'Not settled yet':'Claim struck'):(ok?(it.win?'The race is won':'Verified · +'+it.p):un?'Needs more proof':'Rejected');
+ $('vd').innerHTML=`<div class="verdict ${ok?'ok':'no'}"><b class="v ${ok?'gold':''}">${esc(head)}</b><div>${esc(v.reason)}</div>${!ok&&v.needs?`<p class="muted" style="margin:8px 0 0"><b style="color:var(--ink)">What would help:</b> ${esc(v.needs)}</p>`:''}</div>`;
+ $('cacts').innerHTML=ok||(!un&&appeal)?`<button class="btn pri" data-act="done">Done</button><a class="btn" href="#chronicle" data-act="done" style="text-decoration:none;display:inline-flex;align-items:center">See the Chronicle</a>`:`<button class="btn pri" data-act="retry">Try another ${it.video?'file':'photo'}</button><button class="btn" data-act="back">Back</button>`;
+ if(ok&&!appeal)toast(it.win?'Oscar-qualifying selection verified. The race is yours.':'+'+it.p+' points. '+it.t+' verified.')}
+
+/* ---------- actions ---------- */
+document.addEventListener('click',async e=>{
+ const g=e.target.closest('[data-g]');if(g){S.gate=g.dataset.g;gateMsg('');renderGate();return}
+ const itb=e.target.closest('[data-item]');if(itb){itemModal(itb.dataset.item);return}
+ if(e.target.closest('#joinbtn')||e.target.closest('#edit-prof')||e.target.closest('#mebtn')){joinModal();return}
+ if(e.target.id==='signout'){closeModal();await S.sb.auth.signOut();return}
+ const fb=e.target.closest('#filters button');if(fb){S.filter=fb.dataset.f;document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',b===fb));renderLedger();return}
+ if(e.target.id==='jx'){closeModal();return}
+ if(e.target.id==='go'){submit();return}
+ const a=e.target.closest('[data-act]');if(!a||!M)return;const act=a.dataset.act,id=M.id;
+ if(act==='join')joinModal();
+ else if(act==='claim')claimModal(id,false);
+ else if(act==='appeal')claimModal(id,true);
+ else if(act==='back')itemModal(id);
+ else if(act==='done')closeModal();
+ else if(act==='retry'){M.file=null;$('dropin').innerHTML=`<b>Add a different ${BY[id].video?'file':'photo'}</b><br><span class="muted" style="font-size:14px">Tap to choose, or drop it here</span>`;$('vd').innerHTML='';$('cacts').innerHTML=`<button class="btn pri" id="go" disabled>${M.appeal?'Submit to the reviewer':'Submit for review'}</button><button class="btn" data-act="back">Back</button>`}
+ else if(act==='withdraw'){if(!a.dataset.sure){a.dataset.sure=1;a.textContent='Tap again to withdraw';a.classList.add('warn');return}
+  const c=claim(S.uid,id);const{error}=await S.sb.from('claims').delete().eq('id',c.id);if(error){toast('Couldn’t withdraw. Try again.');return}
+  toast('Claim withdrawn.');await reload();itemModal(id)}
+ else if(act==='chal'){const u=a.dataset.u;openModal(`<h2 id="m-title">Challenge ${esc(nm(u))}</h2><p class="muted">${esc(BY[id].t)}. Their points freeze until they answer with new proof and the reviewer rules. You get one challenge per claim.</p><label class="lbl" for="cr">Why don't you believe it?</label><textarea class="inp" id="cr" maxlength="300" placeholder="The laurel looks edited, the date is before the race started…"></textarea><div class="acts"><button class="btn warn" data-act="chal-go" data-u="${esc(u)}">Lodge the challenge</button><button class="btn" data-act="back">Back</button></div>`,{kind:'chal',id})}
+ else if(act==='chal-go'){const r=$('cr').value.trim();if(r.length<4){toast('Give a reason.');return}
+  const c=claim(a.dataset.u,id);const{error}=await S.sb.from('challenges').insert({challenger_id:S.uid,claim_id:c.id,reason:r});
+  if(error){toast('Couldn’t lodge it. It may already be settled.');return}toast('Challenge lodged.');await reload();itemModal(id)}
+ else if(act==='unchal'){const{error}=await S.sb.from('challenges').delete().eq('claim_id',Number(a.dataset.c)).eq('challenger_id',S.uid);
+  if(error){toast('Couldn’t withdraw. Try again.');return}toast('Challenge withdrawn.');await reload();itemModal(id)}
+});
+document.addEventListener('submit',e=>{if(e.target.id==='jf')saveJoin(e);if(e.target.id==='gf')submitGate(e)});
+document.addEventListener('change',e=>{if(e.target.id==='file')setFile(e.target.files[0])});
+document.addEventListener('dragover',e=>{const d=e.target.closest?.('#drop');if(d){e.preventDefault();d.classList.add('over')}});
+document.addEventListener('dragleave',e=>{e.target.closest?.('#drop')?.classList.remove('over')});
+document.addEventListener('drop',e=>{const d=e.target.closest?.('#drop');if(d){e.preventDefault();d.classList.remove('over');if(!M?.busy)setFile(e.dataTransfer.files[0])}});
+
+/* ---------- data ---------- */
+let loading=null,again=false;
+async function reload(){if(!S.uid)return;if(loading){again=true;return loading}
+ loading=(async()=>{const sb=S.sb;
+  const[m,c,ch]=await Promise.all([sb.from('members').select('*'),sb.from('claims').select('*'),sb.from('challenges').select('*')]);
+  if(m.error||c.error||ch.error){S.err=true;render();return}
+  S.err=null;S.loaded=true;S.members={};for(const r of m.data)S.members[r.id]=r;
+  S.claims={};for(const r of c.data)(S.claims[r.member_id]??={})[r.item_id]=r;
+  S.chals=ch.data;render();
+  if(M&&!M.busy&&M.kind==='item')itemModal(M.id);
+  await autoJoin()})();
+ try{await loading}finally{loading=null;if(again){again=false;reload()}}}
+
+let triedJoin=false;
+async function autoJoin(){if(triedJoin||!S.uid||S.members[S.uid])return;triedJoin=true;
+ const meta=(await S.sb.auth.getUser()).data.user?.user_metadata||{};
+ if(meta.name){const{error}=await S.sb.from('members').insert({id:S.uid,name:String(meta.name).slice(0,24),craft:String(meta.craft||'Director').slice(0,32)});if(!error){toast('Welcome to the Guild, '+meta.name+'.');reload();return}}
+ if($('ov').hidden)joinModal()}
+
+let chan=null,deb;
+function live(){if(chan)return;chan=S.sb.channel('guild');
+ for(const t of['members','claims','challenges'])chan.on('postgres_changes',{event:'*',schema:'public',table:t},()=>{clearTimeout(deb);deb=setTimeout(reload,250)});
+ chan.subscribe()}
+
+function onSession(session){const uid=session?.user?.id||null;
+ if(uid===S.uid&&uid)return;
+ S.uid=uid;S.email=session?.user?.email||'';
+ if(!uid){S.members={};S.claims={};S.chals=[];S.loaded=false;triedJoin=false;if(chan){S.sb.removeChannel(chan);chan=null}render();if(S.gate!=='recover')S.gate='in';renderGate();showGate(true);return}
+ showGate(false);live();reload()}
+
+function boot(){route();render();
+ const cfg=window.GUILD_CONFIG||{};
+ if(!window.supabase||!cfg.supabaseUrl||/YOUR-/.test(cfg.supabaseUrl+cfg.supabaseKey)){
+  $('gbody').innerHTML='';$('gsub').textContent=window.supabase?'This site isn’t connected yet. Put your Supabase URL and key in config.js.':'Couldn’t load the sign-in system. Check your connection and reload.';showGate(true);return}
+ S.sb=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseKey,{auth:{flowType:'pkce',persistSession:true,detectSessionInUrl:true}});
+ S.sb.auth.onAuthStateChange((ev,session)=>{
+  if(ev==='PASSWORD_RECOVERY'){S.gate='recover';renderGate();showGate(true);return}
+  setTimeout(()=>{if(S.gate==='recover'&&session)return;onSession(session)},0)});
+ S.sb.auth.getSession().then(({data})=>{if(S.gate!=='recover')onSession(data.session)})}
+boot();
+}
+</script>
+</body>
+</html>
